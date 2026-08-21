@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>About This Project</h1>
+  <p>
+    The <strong>AI Resume Analyzer</strong> is a web application that helps
+    job seekers evaluate how well their resume matches a given job
+    description. It extracts text from uploaded resumes, detects relevant
+    skills using a curated skills database, and computes a similarity score
+    between the resume and job description using <strong>TF-IDF
+    vectorization</strong> and <strong>cosine similarity</strong>.
+  </p>
+
+  <h2>Tech Stack</h2>
+  <ul class="about-list">
+    <li><strong>Backend:</strong> Python 3.14, Flask</li>
+    <li><strong>NLP / ML:</strong> scikit-learn (TF-IDF, cosine similarity)</li>
+    <li><strong>File Parsing:</strong> pdfplumber (PDF), python-docx (Word)</li>
+    <li><strong>Frontend:</strong> HTML5, CSS3 (Jinja2 templates)</li>
+  </ul>
+
+  <h2>How It Works</h2>
+  <ol class="about-list">
+    <li>You upload a resume (PDF, DOCX, or TXT) and optionally paste a job description.</li>
+    <li>The app extracts raw text from the resume file.</li>
+    <li>Skills are detected by scanning the text against a curated skills list
+        covering programming, data science, cloud/devops, tools, and soft skills.</li>
+    <li>If a job description is provided, both texts are vectorized with
+        TF-IDF and compared using cosine similarity to produce a match score (0-100%).</li>
+    <li>Skills present in the job description but missing from the resume are
+        highlighted, along with tailored improvement suggestions.</li>
+  </ol>
+
+  <a href="{{ url_for('index') }}" class="btn-primary btn-back">Back to Analyzer</a>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result{% endblock %}
+
+{% block content %}
+<section class="card result-card">
+  <h1>Resume Analysis</h1>
+  <p class="result-name">{{ filename }}</p>
+
+  <div class="result-summary">
+    {% if has_job_description %}
+    <div class="result-box score-box">
+      <span class="result-label">Match Score</span>
+      <span class="result-value">{{ result.match_score }}%</span>
+    </div>
+    {% endif %}
+    <div class="result-box">
+      <span class="result-label">Skills Detected</span>
+      <span class="result-value">{{ result.resume_skill_count }}</span>
+    </div>
+    <div class="result-box">
+      <span class="result-label">Word Count</span>
+      <span class="result-value">{{ result.word_count }}</span>
+    </div>
+  </div>
+
+  <h2>Contact Info Detected</h2>
+  <table class="result-table">
+    <tbody>
+      <tr><td>Email</td><td>{{ contact.email }}</td></tr>
+      <tr><td>Phone</td><td>{{ contact.phone }}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Skills Found in Resume</h2>
+  {% if result.resume_skills %}
+    <div class="tag-list">
+      {% for skill in result.resume_skills %}
+        <span class="tag tag-neutral">{{ skill }}</span>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted-text">No recognized skills detected.</p>
+  {% endif %}
+
+  {% if has_job_description %}
+    <h2>Matched Skills</h2>
+    {% if result.matched_skills %}
+      <div class="tag-list">
+        {% for skill in result.matched_skills %}
+          <span class="tag tag-match">{{ skill }}</span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted-text">No overlapping skills found.</p>
+    {% endif %}
+
+    <h2>Missing Skills (in job description, not in resume)</h2>
+    {% if result.missing_skills %}
+      <div class="tag-list">
+        {% for skill in result.missing_skills %}
+          <span class="tag tag-missing">{{ skill }}</span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted-text">No missing skills — great alignment!</p>
+    {% endif %}
+  {% endif %}
+
+  <h2>Suggestions</h2>
+  <ul class="suggestion-list">
+    {% for suggestion in result.suggestions %}
+      <li>{{ suggestion }}</li>
+    {% endfor %}
+  </ul>
+
+  <a href="{{ url_for('index') }}" class="btn-primary btn-back">Analyze Another Resume</a>
+</section>
+{% endblock %}

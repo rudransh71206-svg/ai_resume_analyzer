@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Analyze Resume{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>AI-Powered Resume Analyzer</h1>
+  <p>Upload your resume and (optionally) paste a job description. We'll
+     extract your skills, compute a match score, and give suggestions to
+     improve your resume.</p>
+</section>
+
+<section class="card">
+  <form action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data" class="form-stack">
+
+    <div class="form-group">
+      <label for="resume">Upload Resume (PDF, DOCX, or TXT)</label>
+      <input type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" required />
+    </div>
+
+    <div class="form-group">
+      <label for="job_description">Job Description <span class="optional-tag">(optional, but recommended)</span></label>
+      <textarea id="job_description" name="job_description" rows="8"
+        placeholder="Paste the job description here to get a match score and see missing skills..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <button type="submit" class="btn-primary">Analyze Resume</button>
+    </div>
+
+  </form>
+</section>
+
+<section class="info-strip">
+  <div class="info-box">
+    <h3>🎯 Skill Detection</h3>
+    <p>Automatically detects technical and soft skills from your resume.</p>
+  </div>
+  <div class="info-box">
+    <h3>📊 Match Score</h3>
+    <p>Compares your resume against a job description using TF-IDF similarity.</p>
+  </div>
+  <div class="info-box">
+    <h3>💡 Suggestions</h3>
+    <p>Get actionable tips to improve your resume's impact.</p>
+  </div>
+</section>
+{% endblock %}
